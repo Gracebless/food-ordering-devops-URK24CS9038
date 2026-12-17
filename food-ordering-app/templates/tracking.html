@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Order Tracking</h2>
+
+<div class="card">
+    <h3>Order #{{ order['id'] }}</h3>
+    <p>Delivery Address: {{ order['address'] }}</p>
+    <h3>Current Status: {{ order['status'] }}</h3>
+
+    <p>Received → Preparing → Picked Up → Delivered</p>
+</div>
+
+{% endblock %}

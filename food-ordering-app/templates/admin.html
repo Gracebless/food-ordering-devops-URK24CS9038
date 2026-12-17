@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Administrator Dashboard</h2>
+
+<div class="card">
+    <h3>Total Users: {{ users }}</h3>
+    <h3>Total Restaurants: {{ restaurants }}</h3>
+    <h3>Total Orders: {{ orders }}</h3>
+</div>
+
+<h3>Customer Reviews</h3>
+
+{% for review in reviews %}
+<div class="card">
+    <p>Rating: {{ review['rating'] }}/5</p>
+    <p>{{ review['comment'] }}</p>
+</div>
+{% else %}
+<p>No reviews available.</p>
+{% endfor %}
+
+{% endblock %}

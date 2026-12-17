@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Find Restaurants</h2>
+
+<form method="GET" action="/restaurants">
+    <input type="text" name="search" placeholder="Search restaurants">
+    <button type="submit">Search</button>
+</form>
+
+<div class="restaurant-list">
+    {% for restaurant in restaurants %}
+    <div class="card">
+        <h3>{{ restaurant['name'] }}</h3>
+        <p>{{ restaurant['cuisine'] }}</p>
+        <p>{{ restaurant['location'] }}</p>
+        <p>Rating: {{ restaurant['rating'] }}/5</p>
+        <a href="{{ url_for('menu', restaurant_id=restaurant['id']) }}" class="btn">View Menu</a>
+    </div>
+    {% else %}
+    <p>No restaurants found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

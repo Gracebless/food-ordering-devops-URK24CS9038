@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Payment</h2>
+
+<div class="card">
+    <h3>Order #{{ order['id'] }}</h3>
+    <h3>Total Amount: ₹{{ order['total'] }}</h3>
+
+    <form method="POST">
+        <label>Select Payment Method</label>
+
+        <select name="method" required>
+            <option value="Online">Online Payment (Demo)</option>
+            <option value="COD">Cash on Delivery</option>
+        </select>
+
+        <button type="submit">Confirm Payment</button>
+    </form>
+</div>
+
+{% endblock %}

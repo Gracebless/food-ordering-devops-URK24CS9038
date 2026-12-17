@@ -1,0 +1,41 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<body>
+    <header>
+        <h1>Online Food Ordering System</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/restaurants">Restaurants</a>
+            <a href="/cart">Cart</a>
+            <a href="/orders">My Orders</a>
+            {% if session.get('user_id') %}
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Online Food Ordering System | Monolithic Architecture</p>
+    </footer>
+</body>
+</html>
+```

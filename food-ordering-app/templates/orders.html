@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Orders</h2>
+
+{% for order in orders %}
+<div class="card">
+    <h3>Order #{{ order['id'] }}</h3>
+    <p>Total: ₹{{ order['total'] }}</p>
+    <p>Address: {{ order['address'] }}</p>
+    <p>Status: {{ order['status'] }}</p>
+
+    <a href="{{ url_for('tracking', order_id=order['id']) }}">
+        Track Order
+    </a>
+</div>
+{% else %}
+<p>No orders found.</p>
+{% endfor %}
+
+{% endblock %}
